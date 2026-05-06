@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://ba2bsy7sh0i5v"]
 
+[ext_resource type="Script" uid="uid://cmpcj00ke7i4l" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Theme" uid="uid://d1mxp2efw2md7" path="res://main_theme.res" id="2_ekxnf"]
+
 [node name="Control" type="Control" unique_id=1227476345]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_l6cm7")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=965210618]
 layout_mode = 1
@@ -18,28 +22,48 @@ grow_vertical = 2
 scale = Vector2(1.0017065, 0.99270076)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1087817027]
-custom_minimum_size = Vector2(240, 0)
+clip_contents = true
+custom_minimum_size = Vector2(540, 960)
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=745970887]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme = ExtResource("2_ekxnf")
 text = "Guress The Country From:"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="FlagButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=909591250]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme = ExtResource("2_ekxnf")
 text = "Flag"
 
 [node name="CapitalButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=800423036]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme = ExtResource("2_ekxnf")
 text = "Capital"
 
-[node name="SettingButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1453231526]
+[node name="AOTAButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=64071896]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme = ExtResource("2_ekxnf")
+text = "All of the above"
+
+[node name="SettingButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1453231526]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("2_ekxnf")
 text = "Settings"
 
 [node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=989128300]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme = ExtResource("2_ekxnf")
 text = "Exit"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/FlagButton" to="." method="_on_flag_button_pressed"]
